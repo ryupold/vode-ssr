@@ -1,0 +1,63 @@
+{
+    "name": "@ryupold/vode-ssr",
+    "version": "0.1.0",
+    "description": "simple server-side rendering via happy-dom for vode based apps",
+    "author": "Michael Scherbakow (ryupold)",
+    "license": "MIT",
+    "keywords": [
+        "vode",
+        "ssr",
+        "server-side-rendering",
+        "happy-dom",
+        "prerender",
+        "hydration"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ryupold/vode-ssr.git"
+    },
+    "homepage": "https://github.com/ryupold/vode-ssr#readme",
+    "type": "module",
+    "files": [
+        "dist",
+        "src",
+        "index.ts",
+        "tsconfig.json",
+        "README.md",
+        "LICENSE"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "exports": {
+        ".": {
+            "entrypoint": "./index.ts",
+            "types": "./dist/vode-ssr.d.ts",
+            "import": "./dist/vode-ssr.min.mjs",
+            "require": "./dist/vode-ssr.min.cjs",
+            "default": "./dist/vode-ssr.min.mjs"
+        }
+    },
+    "scripts": {
+        "build": "npm run build-esm && npm run build-esm-min && npm run build-cjs && npm run build-cjs-min && npm run types",
+        "types": "tsc -p tsconfig.types.json && api-extractor run --local -c api-extractor.json && node -e \"require('fs').rmSync('dist/types',{recursive:true,force:true})\"",
+        "build-esm": "esbuild index.ts --platform=node --bundle --format=esm --banner:js=\"import { createRequire as createVodeRequire } from 'module'; var require = createVodeRequire(import.meta.url);\" --outfile=dist/vode-ssr.mjs",
+        "build-esm-min": "esbuild index.ts --platform=node --bundle --format=esm --minify --banner:js=\"import { createRequire as createVodeRequire } from 'module'; var require = createVodeRequire(import.meta.url);\" --outfile=dist/vode-ssr.min.mjs",
+        "build-cjs": "esbuild index.ts --platform=node --bundle --format=cjs --outfile=dist/vode-ssr.cjs",
+        "build-cjs-min": "esbuild index.ts --platform=node --bundle --format=cjs --minify --outfile=dist/vode-ssr.min.cjs",
+        "clean": "tsc -b --clean && node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+        "test": "echo TODO: add some tests"
+    },
+    "dependencies": {
+        "@ryupold/vode": "1.11.6",
+        "happy-dom": "20.11.2"
+    },
+    "devDependencies": {
+        "esbuild": "0.28.1",
+        "typescript": "7.0.2",
+        "@microsoft/api-extractor": "7.58.12"
+    },
+    "allowScripts": {
+        "esbuild": true
+    }
+}

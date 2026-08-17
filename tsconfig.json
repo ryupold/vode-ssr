@@ -1,0 +1,36 @@
+{
+    "compilerOptions": {
+        "target": "esnext",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "lib": [
+            "DOM",
+            "DOM.Iterable",
+            "ES2024",
+            "ESNext.Iterator"
+        ],
+        "rootDir": ".",
+        "outDir": "./dist",
+        "declaration": true,
+        "declarationDir": "./dist",
+        "strict": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "forceConsistentCasingInFileNames": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "isolatedModules": true,
+        "skipLibCheck": true,
+        "types": [
+            "node"
+        ],
+        "composite": true
+    },
+    "include": [
+        "index.ts",
+        "src/*"
+    ],
+    "exclude": [
+        "node_modules"
+    ]
+}
