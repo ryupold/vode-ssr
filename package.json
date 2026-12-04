@@ -49,13 +49,13 @@
         "test": "echo TODO: add some tests"
     },
     "dependencies": {
-        "@ryupold/vode": "1.11.6",
-        "happy-dom": "20.11.2"
+        "@ryupold/vode": "1.11.7",
+        "happy-dom": "21.0.4"
     },
     "devDependencies": {
-        "esbuild": "0.28.1",
-        "typescript": "7.0.2",
-        "@microsoft/api-extractor": "7.58.12"
+        "@microsoft/api-extractor": "7.60.2",
+        "esbuild": "0.28.2",
+        "typescript": "7.0.2"
     },
     "allowScripts": {
         "esbuild": true
